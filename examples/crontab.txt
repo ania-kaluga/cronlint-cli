@@ -1,0 +1,8 @@
+# nightly csv exports
+0 3 * * * /usr/local/bin/export-orders.sh
+0 3 * * * /usr/local/bin/export-invoices.sh
+30 3 * * * /usr/local/bin/export-contacts.sh
+0 9 * * * /usr/local/bin/mail-summary.sh
+
+# weekly rollup
+@weekly /usr/local/bin/weekly-rollup.sh
