@@ -41,6 +41,11 @@ class CliTest(unittest.TestCase):
         code, _ = self.run_main([path])
         self.assertEqual(code, 2)
 
+    def test_negative_window_exits_two(self):
+        path = self.make_file("0 3 * * * /bin/a\n")
+        code, _ = self.run_main([path, "--window", "-5"])
+        self.assertEqual(code, 2)
+
     def test_json_flag_reports_counts(self):
         path = self.make_file("0 3 * * * /bin/a\n")
         code, output = self.run_main([path, "--json"])
